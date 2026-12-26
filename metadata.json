@@ -1,0 +1,8 @@
+{
+  "name": "CSR Connect - India Schedule VII Platform",
+  "description": "Connecting Corporates and verified NGOs for CSR initiatives across India under Schedule VII with pledges, milestones, and impact reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

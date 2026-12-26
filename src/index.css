@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth compositor-only animations (no layout shifts) */
+@keyframes csrModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes csrToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes csrFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.015);
+  }
+}
+
+.csr-modal-enter {
+  animation: csrModalIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.csr-toast-enter {
+  animation: csrToastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.csr-bg-float {
+  animation: csrFloatSlow 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 3D card perspective for corporate card preview */
+.csr-card-scene {
+  perspective: 1100px;
+}
+
+.csr-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.csr-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.csr-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.csr-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .csr-bg-float,
+  .csr-modal-enter,
+  .csr-toast-enter {
+    animation: none !important;
+  }
+  .csr-card-inner {
+    transition: none !important;
+  }
+}
+
+/* Clean print output when printing CSR receipts or Form CSR-2 */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .csr-printable,
+  .csr-printable * {
+    visibility: visible !important;
+  }
+  .csr-printable {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 99999 !important;
+  }
+}
